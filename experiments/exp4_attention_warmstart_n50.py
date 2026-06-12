@@ -1,4 +1,4 @@
-"""N=50 scaling experiment with warm-start from N=25 attention policy.
+"""Experiment 4 — N=50 scaling with warm start from the N=25 attention policy.
 
 Loads a trained N=25 attention checkpoint (models/ppo_attn_N25_pad25_s{seed}.pt)
 and fine-tunes it at N=50 with pad_N=50. The cross-attention architecture is
@@ -36,7 +36,7 @@ EPISODES_EVAL = 50
 
 
 def run_cell(seed: int):
-    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp_attn_N50"
+    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp4_attention_warmstart_n50"
     out_dir.mkdir(parents=True, exist_ok=True)
     registry = Path(__file__).resolve().parents[1] / "models"
 

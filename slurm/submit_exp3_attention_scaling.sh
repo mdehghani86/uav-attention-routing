@@ -3,13 +3,13 @@
 # Each job requests 1 GPU, ~1M env steps, bounded 4h.
 
 set -u
-REPO=${REPO:-/home/m.dehghani/uav-rl}
-LOGDIR=$REPO/logs_attn
+REPO=${REPO:-$HOME/uav-attention-routing}
+LOGDIR=$REPO/logs_exp3
 mkdir -p "$LOGDIR"
 
 for N in 5 10 15 20 25; do
   for SEED in 0 1; do
-    TAG="attn_N${N}_s${SEED}"
+    TAG="exp3_N${N}_s${SEED}"
     SCRIPT="$LOGDIR/${TAG}.sbatch"
     cat > "$SCRIPT" <<EOF
 #!/bin/bash
@@ -27,7 +27,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 module load anaconda3/2024.06
 cd ${REPO}
 export OMP_NUM_THREADS=4
-python -u -m experiments.exp_attn_scaling --N ${N} --seed ${SEED}
+python -u -m experiments.exp3_attention_scaling --N ${N} --seed ${SEED}
 echo "=== ${TAG} done \$(date) ==="
 EOF
   done

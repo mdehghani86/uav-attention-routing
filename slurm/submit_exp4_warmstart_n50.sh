@@ -3,12 +3,12 @@
 # Prereq: models/ppo_attn_N25_pad25_s{0,1}.pt must exist.
 
 set -u
-REPO=${REPO:-/home/m.dehghani/uav-rl}
-LOGDIR=$REPO/logs_attn_N50
+REPO=${REPO:-$HOME/uav-attention-routing}
+LOGDIR=$REPO/logs_exp4
 mkdir -p "$LOGDIR"
 
 for SEED in 0 1; do
-  TAG="attn_N50_warmstart_s${SEED}"
+  TAG="exp4_n50_warmstart_s${SEED}"
   SCRIPT="$LOGDIR/${TAG}.sbatch"
   cat > "$SCRIPT" <<EOF
 #!/bin/bash
@@ -26,7 +26,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 module load anaconda3/2024.06
 cd ${REPO}
 export OMP_NUM_THREADS=4
-python -u -m experiments.exp_attn_N50_warmstart --seed ${SEED}
+python -u -m experiments.exp4_attention_warmstart_n50 --seed ${SEED}
 echo "=== ${TAG} done \$(date) ==="
 EOF
 done

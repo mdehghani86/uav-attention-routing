@@ -1,7 +1,7 @@
-"""Exp 3 (1M-step re-run): scaling sweep with 12x more training.
+"""Experiment 1 — MLP-PPO scaling sweep at the 1M step budget.
 
 N in {5, 10, 15, 20, 25}. Iters scale proportionally — smaller N runs still
-get a generous budget. All output to `results/exp3_scaling_1M/`.
+get a generous budget. All output to `results/exp1_mlp_scaling_1m/`.
 """
 from __future__ import annotations
 import sys
@@ -26,7 +26,7 @@ def _iters_for(N: int) -> int:
 
 
 def main():
-    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp3_scaling_1M"
+    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp1_mlp_scaling_1m"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for N in N_LIST:
@@ -34,7 +34,7 @@ def main():
                                    use_relative_frame=True, include_time_features=True,
                                    potential_mode="tight")
         for h in ["greedy_db", "nearest_deadline", "nearest_neighbour", "random"]:
-            print(f"=== exp3-1M {h} N={N} ===", flush=True)
+            print(f"=== exp1 {h} N={N} ===", flush=True)
             s = eval_heuristic(h, env_fn_eval, episodes=EPISODES_EVAL, seed=999)
             save_summary(out_dir, f"{h}__N{N}",
                          {"exp": "scaling_1M", "N": N, "policy": h, "seed": 0, **s})
@@ -42,7 +42,7 @@ def main():
         iters = _iters_for(N)
         for seed in SEEDS:
             tag = f"ppo_enhanced__N{N}__s{seed}"
-            print(f"=== exp3-1M {tag} iters={iters} ===", flush=True)
+            print(f"=== exp1 {tag} iters={iters} ===", flush=True)
             env_fn_tr = env_factory(N=N, pad_num_customers=PAD_N, pad_num_chargers=PAD_M,
                                      use_relative_frame=True, include_time_features=True,
                                      potential_mode="tight")

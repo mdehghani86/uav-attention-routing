@@ -1,4 +1,4 @@
-"""Experiment 5 — Curriculum ablation at N=25.
+"""Experiment 2 — MLP-PPO curriculum ablation at N=25.
 
 Compares three training regimes (all targetting N=25 eval):
   C0 from_scratch      : train 200 iters directly on N=25
@@ -8,7 +8,7 @@ Compares three training regimes (all targetting N=25 eval):
 All PPO-enhanced (relative_frame + time_features + tight + cosine).
 2 seeds each.
 
-Output: results/exp5_curriculum/{regime}__s{seed}.json
+Output: results/exp2_mlp_curriculum/{regime}__s{seed}.json
 """
 from __future__ import annotations
 import sys
@@ -34,7 +34,7 @@ def _env(N, **kwargs):
 
 
 def main():
-    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp5_curriculum"
+    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp2_mlp_curriculum"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # Heuristic baselines at N=25
@@ -48,7 +48,7 @@ def main():
     for seed in SEEDS:
         # C0 from_scratch: 200 iters
         tag = f"C0_from_scratch__s{seed}"
-        print(f"=== exp5 {tag} ===", flush=True)
+        print(f"=== exp2 {tag} ===", flush=True)
         env_fn = _env(N_FINAL)
         logger = RunLogger(str(out_dir / f"run_{tag}"),
                             {"exp": "curriculum", "regime": "from_scratch",
@@ -63,7 +63,7 @@ def main():
 
         # C1 single_curriculum
         tag = f"C1_single_curriculum__s{seed}"
-        print(f"=== exp5 {tag} ===", flush=True)
+        print(f"=== exp2 {tag} ===", flush=True)
         # Phase A: N=10
         env_a = _env(10)
         logger_a = RunLogger(str(out_dir / f"run_{tag}__phaseA_N10"),
@@ -91,7 +91,7 @@ def main():
 
         # C2 double_curriculum
         tag = f"C2_double_curriculum__s{seed}"
-        print(f"=== exp5 {tag} ===", flush=True)
+        print(f"=== exp2 {tag} ===", flush=True)
         env_aa = _env(5)
         log_aa = RunLogger(str(out_dir / f"run_{tag}__phaseA_N5"),
                             {"exp": "curriculum", "regime": "double_curriculum",

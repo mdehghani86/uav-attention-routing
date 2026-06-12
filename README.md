@@ -29,7 +29,7 @@ A single battery constrained UAV must visit a set of customers with individual s
 | `src/obs.py` | Observation flattening with the action mask appended to the policy input |
 | `src/train_utils.py` | Return normalization, GAE, masked logits, MLP factory |
 | `src/run_logger.py` | Per run JSONL metric logging |
-| `experiments/` | The experiment scripts behind the tables and figures in the paper |
+| `experiments/` | The four paper experiments, numbered in paper order, plus shared helpers (`exp_common.py`) |
 | `slurm/` | SLURM sweep generators used on the Northeastern Explorer cluster |
 
 ## Algorithms in the paper, mapped to code
@@ -54,29 +54,27 @@ pip install -r requirements.txt
 Train the attention agent and evaluate it against the heuristics at one instance size:
 
 ```bash
-python -m experiments.exp_attn_scaling --N 20 --seed 0
+python -m experiments.exp3_attention_scaling --N 20 --seed 0
 ```
 
-Results land in `results/exp_attn_scaling/` as JSON summaries (mean return, success rate, crash rate, distance, tardiness) plus a JSONL training log per run, and the trained checkpoint is saved under `models/`.
+Results land in `results/exp3_attention_scaling/` as JSON summaries (mean return, success rate, crash rate, distance, tardiness) plus a JSONL training log per run, and the trained checkpoint is saved under `models/`.
 
 Fine tune an N = 25 checkpoint at N = 50 (warm start transfer):
 
 ```bash
-python -m experiments.exp_attn_N50_warmstart --seed 0
+python -m experiments.exp4_attention_warmstart_n50 --seed 0
 ```
 
 ## Reproducing the paper experiments
 
 | Script | Produces |
 |--------|----------|
-| `experiments.exp_attn_scaling` | PPO-Attention and heuristic results across N in {5, 10, 15, 20, 25} (return boxplots, crash rates, timing) |
-| `experiments.exp_attn_N50_warmstart` | N = 50 results via warm start from the N = 25 checkpoint |
-| `experiments.exp2_representation_1M` | MLP-PPO observation and shaping ablation at the 1M step budget |
-| `experiments.exp3_scaling_1M` | MLP-PPO scaling sweep at the 1M step budget (the table showing the MLP baseline does not learn the task) |
-| `experiments.exp5_curriculum` | Two stage curriculum ablation at N = 25 |
-| `experiments.build_paper_figures` | Aggregates all result JSONs into `results/paper_figures/all_results.csv` and draft figures |
+| `experiments.exp1_mlp_scaling_1m` | MLP-PPO scaling sweep at the 1M step budget (the table showing the MLP baseline does not learn the task) |
+| `experiments.exp2_mlp_curriculum` | Two stage curriculum ablation at N = 25 |
+| `experiments.exp3_attention_scaling` | PPO-Attention and heuristic results across N in {5, 10, 15, 20, 25} (return boxplots, crash rates, timing) |
+| `experiments.exp4_attention_warmstart_n50` | N = 50 results via warm start from the N = 25 checkpoint |
 
-Each learning run uses about 1M environment steps and fits comfortably in a few hours on one GPU. The `slurm/` scripts generate one sbatch file per (experiment, N, seed) cell, the layout used on the Northeastern Explorer cluster; set `REPO` to your clone path before running them.
+Each learning run uses about 1M environment steps and fits comfortably in a few hours on one GPU. The `slurm/` scripts (one per experiment, named to match) generate one sbatch file per (experiment, N, seed) cell, the layout used on the Northeastern Explorer cluster; set `REPO` to your clone path before running them.
 
 ## Evaluation protocol
 

@@ -1,13 +1,12 @@
-"""Attention-PPO scaling experiment.
+"""Experiment 3 — Attention-PPO scaling sweep (main result).
 
-Same N sweep as exp3 (N in {5, 10, 15, 20, 25}) but using the attention-based
+Same N sweep as exp1 (N in {5, 10, 15, 20, 25}) but using the attention-based
 actor/critic (Kool 2019-inspired) instead of MLP. Training budget ~1M steps
-per run, matching exp3_scaling_1M.
+per run, matching exp1_mlp_scaling_1m.
 
-Results go to `results/exp_attn_scaling/` so they sit alongside both the
-MLP-PPO undertrained results (results/exp3_scaling/) and MLP-PPO 1M results
-(results/exp3_scaling_1M/) for a three-way comparison in the paper:
-  MLP-undertrained  vs  MLP-1M  vs  Attention-1M  vs  heuristics.
+Results go to `results/exp3_attention_scaling/` so they sit alongside the
+MLP-PPO 1M results (results/exp1_mlp_scaling_1m/) for the paper comparison:
+  MLP-1M  vs  Attention-1M  vs  heuristics.
 """
 from __future__ import annotations
 import argparse
@@ -38,7 +37,7 @@ def _iters_for(N: int) -> int:
 
 
 def run_cell(N: int, seed: int):
-    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp_attn_scaling"
+    out_dir = Path(__file__).resolve().parents[1] / "results" / "exp3_attention_scaling"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     env_fn = env_factory(N=N, pad_num_customers=PAD_N, pad_num_chargers=PAD_M,
@@ -46,7 +45,7 @@ def run_cell(N: int, seed: int):
                          potential_mode="tight")
     iters = _iters_for(N)
     tag = f"ppo_attn__N{N}__s{seed}"
-    print(f"=== exp_attn {tag} iters={iters} ===", flush=True)
+    print(f"=== exp3 {tag} iters={iters} ===", flush=True)
     logger = RunLogger(str(out_dir / f"run_{tag}"),
                        {"exp": "attn_scaling", "policy": "PPO-Attn",
                         "N": N, "seed": seed, "iters": iters})
